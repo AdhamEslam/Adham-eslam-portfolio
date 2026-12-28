@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adham Eslam | Data Analyst & BI Portfolio</title>
+  <meta name="description" content="Data Analysis & Business Intelligence Portfolio of Adham Eslam — Power BI, DAX, Power Query, SQL, Excel, Python, and Figma Dashboard UI/UX." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-elevated: #121826;
+      --bg-card: #151c2c;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(56, 189, 248, 0.4);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-2: #22c55e;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.09), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.06), transparent 30%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #08101c;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--border-hover);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 56px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .badge-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.45rem);
+      line-height: 1.12;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 680px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .metric-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .metric-val {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .metric-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* Filter pills */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+      box-shadow: var(--shadow);
+    }
+
+    .project-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-media {
+      background: #090d14;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border-right: 1px solid var(--border);
+      justify-content: center;
+    }
+
+    .img-frame {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: zoom-in;
+      background: #05070b;
+      aspect-ratio: 16 / 9;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .img-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(11, 15, 23, 0.85);
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .media-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .media-tab {
+      flex: 1;
+      min-width: 110px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .media-tab:hover {
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .media-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .project-body {
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+    }
+
+    .project-tag.blue {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .project-date {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .project-body h3 {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .project-summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .project-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .project-highlights li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .project-highlights li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tech-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+    }
+
+    .skill-box h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: var(--accent);
+    }
+
+    .skill-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* About & Contact */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+    }
+
+    .panel h3 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .panel p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .contact-item span:first-child {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .contact-item span:last-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 8, 15, 0.92);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      position: relative;
+      max-width: 1200px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 0.94rem;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: 0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(239, 68, 68, 0.75);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .project-card {
+        grid-template-columns: 1fr;
+      }
+      .project-media {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .metrics {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .skills-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 52px 0 36px;
+      }
+      .project-body {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span>Adham Eslam</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="mailto:adhameslammohamed@gmail.com" class="btn btn-primary">Hire / Intern</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="badge">
+        <span class="badge-pulse"></span>
+        Open to Data Analyst Internships &amp; BI Projects
+      </div>
+      <h1>Turning raw business data into <span>clear, executive decisions.</span></h1>
+      <p>
+        I'm <strong>Adham Eslam</strong>, an Information Technology student and Freelance Data Analyst specializing in Power BI, DAX modeling, Power Query automation, SQL, and custom Figma dashboard UI/UX.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Dashboards</a>
+        <a href="https://www.linkedin.com/in/adham-eslam" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile</a>
+        <a href="#contact" class="btn btn-outline">Contact Me</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">$192.8K+</div>
+          <div class="metric-label">Retail Stock Value Tracked</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">11 Branches</div>
+          <div class="metric-label">Multi-Branch Demand System</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">15+ Sources</div>
+          <div class="metric-label">Automated via Power Query</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">4,818 SKUs</div>
+          <div class="metric-label">Classified with DAX Logic</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Featured BI Projects</h2>
+          <p>Click any dashboard screenshot to inspect in full screen. Switch tabs to explore multi-page reports.</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All Projects (4)</button>
+          <button class="filter-btn" data-filter="retail">Retail &amp; Commercial</button>
+          <button class="filter-btn" data-filter="figma">Power BI + Figma UI</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1: Pet Needs (Commercial Flagship) -->
+        <article class="project-card" data-category="retail">
+          <div class="project-media">
+            <div class="img-frame" onclick="openLightboxFromCard(this)">
+              <img src="images/pet-needs-overview.png" alt="Pet Needs Executive Overview Dashboard" data-caption="Pet Needs Retail BI — Executive Overview ($192.86K Stock Value, 4,818 SKUs, Branch & Brand Performance)" />
+              <span class="zoom-hint">Click to Zoom</span>
+            </div>
+            <div class="media-tabs">
+              <button class="media-tab active"
+                data-img="images/pet-needs-overview.png"
+                data-caption="Pet Needs Retail BI — Executive Overview ($192.86K Stock Value, 4,818 SKUs, Branch & Brand Performance)">
+                1. Executive Overview
+              </button>
+              <button class="media-tab"
+                data-img="images/pet-needs-forecast.png"
+                data-caption="Pet Needs Retail BI — 3-Month Demand Forecast & Branch Inventory Distribution">
+                2. 3-Month Forecast
+              </button>
+              <button class="media-tab"
+                data-img="images/pet-needs-stock.png"
+                data-caption="Pet Needs Retail BI — Automated SKU Stock Health (Fast Moving, Slow Moving, Out of Stock)">
+                3. Stock Health
+              </button>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-tag">Commercial Client Project</span>
+                <span class="project-date">Jan 2026 – Mar 2026</span>
+              </div>
+              <h3>Pet Needs — Retail Demand Planning &amp; Inventory BI</h3>
+              <p class="project-summary">
+                End-to-end automated inventory and demand forecasting system built for a multi-branch pet retail business to prevent stock-outs and reduce overstocking.
+              </p>
+              <ul class="project-highlights">
+                <li><strong>Data Consolidation:</strong> Unified 15+ fragmented Excel sheets (sales, stock, OOS logs) across 11 retail branches using automated Power Query ETL pipelines.</li>
+                <li><strong>SKU Classification (DAX):</strong> Categorized 4,818 SKUs into Fast Moving (71.27%), Out of Stock (15.13%), and Slow Moving (13.59%) with instant SKU-level tables.</li>
+                <li><strong>Forecasting &amp; KPIs:</strong> Built a 3-month demand forecast with confidence bands alongside Inventory Turnover (0.98), Stock Coverage Days (372.29), Sell-Through (19.47%), and $192.86K stock visibility.</li>
+              </ul>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Power BI</span>
+              <span class="tech-pill">DAX</span>
+              <span class="tech-pill">Power Query</span>
+              <span class="tech-pill">Excel</span>
+              <span class="tech-pill">Demand Forecasting</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Blinkit -->
+        <article class="project-card" data-category="retail figma">
+          <div class="project-media">
+            <div class="img-frame" onclick="openLightboxFromCard(this)">
+              <img src="images/blinkit-dashboard.png" alt="Blinkit Sales Performance Dashboard" data-caption="Blinkit Quick-Commerce Dashboard — $1.20M Sales, 8,523 Items Sold, Outlet & Location Analysis" />
+              <span class="zoom-hint">Click to Zoom</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-tag blue">Power BI + Figma UI</span>
+                <span class="project-date">Retail Analytics</span>
+              </div>
+              <h3>Blinkit — Quick-Commerce Sales &amp; Outlet Analytics</h3>
+              <p class="project-summary">
+                Custom-designed executive sales dashboard analyzing product categories, outlet formats, location tiers, and multi-year growth trends.
+              </p>
+              <ul class="project-highlights">
+                <li><strong>Brand-Aligned UI/UX:</strong> Designed a high-contrast 16:9 dark interface in Figma with dedicated slicer controls (Item Type, Outlet Type, Outlet Size).</li>
+                <li><strong>Core Performance KPIs:</strong> Tracked $1.20M Total Sales, 8,523 Items Sold, and 3.92 Average Customer Rating across all store segments.</li>
+                <li><strong>Actionable Insights:</strong> Highlighted Fruits &amp; Vegetables and Snack Foods as top revenue drivers, Supermarket Type 1 dominance, and Low-Fat vs. Regular demand across Tier 1–3 locations.</li>
+              </ul>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Power BI</span>
+              <span class="tech-pill">Figma UI</span>
+              <span class="tech-pill">DAX</span>
+              <span class="tech-pill">Power Query</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Spotify -->
+        <article class="project-card" data-category="figma">
+          <div class="project-media">
+            <div class="img-frame" onclick="openLightboxFromCard(this)">
+              <img src="images/spotify-overview.png" alt="Spotify Analytics Overview Dashboard" data-caption="Spotify Multi-Page Dashboard — Overview (789 Distinct Songs, 342 Artists, 89.62 Avg Popularity)" />
+              <span class="zoom-hint">Click to Zoom</span>
+            </div>
+            <div class="media-tabs">
+              <button class="media-tab active"
+                data-img="images/spotify-overview.png"
+                data-caption="Spotify Multi-Page Dashboard — Overview (789 Distinct Songs, 342 Artists, 89.62 Avg Popularity)">
+                1. Overview
+              </button>
+              <button class="media-tab"
+                data-img="images/spotify-artists.png"
+                data-caption="Spotify Multi-Page Dashboard — Artists Popularity & Drill-Down Table">
+                2. Artists View
+              </button>
+              <button class="media-tab"
+                data-img="images/spotify-songs.png"
+                data-caption="Spotify Multi-Page Dashboard — Songs Popularity, Release Trend & Detail Table">
+                3. Songs View
+              </button>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-tag blue">Multi-Page BI + Figma</span>
+                <span class="project-date">Media Analytics</span>
+              </div>
+              <h3>Spotify — Interactive App-Style Music Analytics</h3>
+              <p class="project-summary">
+                A 3-page Power BI application modeled after Spotify's native UI to deliver intuitive exploration across tracks, artists, and popularity trends.
+              </p>
+              <ul class="project-highlights">
+                <li><strong>App-Like Navigation:</strong> Built a custom Figma background, sidebar track selector with album artwork, and top navigation tabs (Overview, Artists, Songs).</li>
+                <li><strong>Custom DAX Modeling:</strong> Computed distinct song counts (789), artist counts (342), average track duration (3.28 min), and average popularity (89.62).</li>
+                <li><strong>Granular Exploration:</strong> Enabled cross-filtering from high-level monthly popularity trends down to individual song release dates, quarters, and album types.</li>
+              </ul>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Power BI</span>
+              <span class="tech-pill">Figma UI</span>
+              <span class="tech-pill">DAX</span>
+              <span class="tech-pill">Data Modeling</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Netflix -->
+        <article class="project-card" data-category="figma">
+          <div class="project-media">
+            <div class="img-frame" onclick="openLightboxFromCard(this)">
+              <img src="images/netflix-dashboard.png" alt="Netflix Content Analytics Dashboard" data-caption="Netflix Content Catalog Dashboard — 6K Movies, 3K TV Shows, Release & Addition Trends" />
+              <span class="zoom-hint">Click to Zoom</span>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div>
+              <div class="project-meta">
+                <span class="project-tag blue">Power BI + Figma UI</span>
+                <span class="project-date">Streaming Analytics</span>
+              </div>
+              <h3>Netflix — Catalog Growth &amp; Content Strategy Dashboard</h3>
+              <p class="project-summary">
+                Dark-themed executive streaming dashboard tracking content mix, catalog expansion over time, and genre distribution across 9,000+ titles.
+              </p>
+              <ul class="project-highlights">
+                <li><strong>Content Mix Analysis:</strong> Contrasted 6K Movies vs. 3K TV Shows alongside average movie runtime (104.94 min) and average seasons per series (2).</li>
+                <li><strong>Growth &amp; Release Trends:</strong> Visualized rapid library expansion from 2014 to its 2019 peak and ranked top release years.</li>
+                <li><strong>Clean Executive Layout:</strong> Designed a distraction-free Netflix-inspired dark canvas in Figma with sidebar navigation for multi-view expansion.</li>
+              </ul>
+            </div>
+            <div class="tech-stack">
+              <span class="tech-pill">Power BI</span>
+              <span class="tech-pill">Figma UI</span>
+              <span class="tech-pill">Power Query</span>
+              <span class="tech-pill">DAX</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Technical Stack</h2>
+          <p>Combining backend data modeling with clean visual storytelling.</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>BI &amp; Data Modeling</h3>
+          <p>Transforming messy, multi-source operational files into clean star-schema models and automated KPIs.</p>
+          <div class="tech-stack" style="border-top:none; padding-top:0;">
+            <span class="tech-pill">Power BI</span>
+            <span class="tech-pill">DAX</span>
+            <span class="tech-pill">Power Query</span>
+            <span class="tech-pill">Looker Studio</span>
+            <span class="tech-pill">Data Modeling</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Data Processing &amp; Scripting</h3>
+          <p>Querying databases, cleaning datasets, and automating repetitive spreadsheet workflows.</p>
+          <div class="tech-stack" style="border-top:none; padding-top:0;">
+            <span class="tech-pill">SQL</span>
+            <span class="tech-pill">Excel (Advanced / VBA)</span>
+            <span class="tech-pill">Python (Pandas)</span>
+            <span class="tech-pill">Google Sheets</span>
+            <span class="tech-pill">AppSheet</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Dashboard UI/UX Design</h3>
+          <p>Designing executive-grade, brand-consistent 16:9 layouts that make complex data effortless to read.</p>
+          <div class="tech-stack" style="border-top:none; padding-top:0;">
+            <span class="tech-pill">Figma</span>
+            <span class="tech-pill">Wireframing</span>
+            <span class="tech-pill">Visual Hierarchy</span>
+            <span class="tech-pill">KPI Storytelling</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Contact -->
+  <section id="about">
+    <div class="container two-col">
+      <div class="panel">
+        <h3>About Me</h3>
+        <p>
+          I'm an Information Technology undergraduate at <strong>Borg El Arab Technological University</strong> (Expected Graduation: 2029) with hands-on freelance experience building business intelligence systems and automated reporting tools.
+        </p>
+        <p>
+          My focus is practical impact: cleaning fragmented business data, engineering reliable DAX &amp; Power Query pipelines, and presenting insights in custom-designed dashboards that teams can immediately act on.
+        </p>
+        <div class="tech-stack">
+          <span class="tech-pill">Alexandria, Egypt</span>
+          <span class="tech-pill">Arabic (Native)</span>
+          <span class="tech-pill">English (B2 Professional)</span>
+        </div>
+      </div>
+
+      <div class="panel" id="contact">
+        <h3>Get In Touch</h3>
+        <p>Available for Data Analyst internships, freelance BI dashboards, and remote reporting roles.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:adhameslammohamed@gmail.com">
+            <span>Email</span>
+            <span>adhameslammohamed@gmail.com</span>
+          </a>
+          <a class="contact-item" href="https://www.linkedin.com/in/adham-eslam" target="_blank" rel="noopener">
+            <span>LinkedIn</span>
+            <span>linkedin.com/in/adham-eslam ↗</span>
+          </a>
+          <a class="contact-item" href="tel:+201205524908">
+            <span>Phone / WhatsApp</span>
+            <span>+20 120 552 4908</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Adham Eslam — Data Analytics &amp; Business Intelligence Portfolio
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" onclick="forceCloseLightbox()" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="Expanded Dashboard View" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script>
+    // Project category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          const cats = card.dataset.category.split(' ');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Multi-page dashboard tabs inside cards
+    document.querySelectorAll('.media-tabs').forEach(tabGroup => {
+      const tabs = tabGroup.querySelectorAll('.media-tab');
+      const mediaBox = tabGroup.closest('.project-media');
+      const img = mediaBox.querySelector('.img-frame img');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          img.src = tab.dataset.img;
+          img.dataset.caption = tab.dataset.caption;
+          img.alt = tab.dataset.caption;
+        });
+      });
+    });
+
+    // Lightbox modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxCaption = document.getElementById('lightbox-caption');
+
+    function openLightboxFromCard(frame) {
+      const img = frame.querySelector('img');
+      lightboxImg.src = img.src;
+      lightboxCaption.textContent = img.dataset.caption || img.alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeLightbox(e) {
+      if (e.target === lightbox) {
+        forceCloseLightbox();
+      }
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        forceCloseLightbox();
+      }
+    });
+  </script>
+</body>
+</html>
